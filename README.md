@@ -1,5 +1,5 @@
 # voroclustr
-Provides an `Rcpp` interface to the [`VoroClust`](https://github.com/sandialabs/VoroClust) scalable, density-based clustering algorithm ([Winovich et al., 2026](https://ieeexplore.ieee.org/document/11489482)) with [`terra`](https://github.com/rspatial/terra) geospatial integration for high-dimensional remote sensing rasters, point clouds, and tabular datasets. Uses maximal sphere covers, density-peak graph propagation, and Voronoi k-d tree partitioning for in-memory and out-of-core clustering workflows.
+Provides an `Rcpp` interface to the [`VoroClust`](https://github.com/sandialabs/VoroClust) scalable, density-based clustering algorithm with [`terra`](https://github.com/rspatial/terra) integration for high-dimensional geospatial rasters, point clouds, and tabular datasets. Uses maximal sphere covers, density-peak graph propagation, and Voronoi k-d tree partitioning for in-memory and out-of-core clustering workflows.
 
 **NOTE:** `voroclustr` is **NOT** an official software release by Sandia National Laboratories. The goal of `voroclustr` is just to provide a convenient wrapper of the [`VoroClust`](https://github.com/sandialabs/VoroClust) software to the `R` geospatial community. The journal article introducing `VoroClust` can be found [here](https://ieeexplore.ieee.org/abstract/document/11489482) (Winovich et al., 2026).
 
