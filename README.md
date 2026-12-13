@@ -7,7 +7,7 @@ Provides an `Rcpp` interface to the [`VoroClust`](https://github.com/sandialabs/
 
 You can install the development version of `voroclustr` as follows:
 ``` r
-remotes::install_github(https://github.com/bafuentes/voroclustr)
+remotes::install_github(bafuentes/voroclustr)
 ```
 
 ## Current state, use of generative AI, and next steps
