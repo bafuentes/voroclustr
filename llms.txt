@@ -1,0 +1,99 @@
+# voroclustr
+
+Provides an `Rcpp` interface to the
+[`VoroClust`](https://github.com/sandialabs/VoroClust) scalable,
+density-based clustering algorithm with
+[`terra`](https://github.com/rspatial/terra) integration for
+high-dimensional geospatial rasters, point clouds, and tabular datasets.
+Uses maximal sphere covers, density-peak graph propagation, and Voronoi
+k-d tree partitioning for in-memory and out-of-core clustering
+workflows.
+
+**NOTE:** `voroclustr` is **NOT** an official software release by Sandia
+National Laboratories. The goal of `voroclustr` is just to provide a
+convenient wrapper of the
+[`VoroClust`](https://github.com/sandialabs/VoroClust) software to the
+`R` geospatial community. The journal article introducing `VoroClust`
+can be found
+[here](https://ieeexplore.ieee.org/abstract/document/11489482) (Winovich
+et al., 2026).
+
+## Installation
+
+You can install the development version of `voroclustr` as follows:
+
+``` r
+
+remotes::install_github(bafuentes/voroclustr)
+```
+
+## Current state, use of generative AI, and next steps
+
+`voroclustr` is currently in experimental mode, but all its functions
+have been tested and a short vignette showcasing its use for real-world
+applications is available. `voroclustr` was born as a lazy Sunday
+mini-project to test the coding capabilities of Gemini 4 Neon. The AI
+agent did a pretty decent job with relatively low human input. However,
+one must remember that these tasks are very easy for the agent when it
+builds from mature, grade-A software such as
+[`VoroClust`](https://github.com/sandialabs/VoroClust),
+[`Rcpp`](https://github.com/rcppcore/rcpp) and
+[`terra`](https://github.com/rspatial/terra). All credit goes to the
+creators and contributors of these remarkable projects.
+
+Next step for `voroclustr` is to put more real human effort toward a
+production-ready R package hosted by `CRAN`.
+
+# Package index
+
+## Core Clustering & Modular Tuning
+
+End-to-end clustering and decoupled sphere-cover / propagation stages.
+
+- [`voroclust()`](https://bafuentes.github.io/voroclustr/reference/voroclust.md)
+  : Scalable Density-Based Clustering with VoroClust
+- [`voroclust_cover()`](https://bafuentes.github.io/voroclustr/reference/voroclust_cover.md)
+  : Build a VoroClust Sphere Cover and Connectivity Graph (Stages 1-3)
+- [`voroclust_propagate()`](https://bafuentes.github.io/voroclustr/reference/voroclust_propagate.md)
+  : Propagate Density-Peak Clusters on a VoroClust Sphere Cover (Stages
+  4-5)
+- [`voroclust_label()`](https://bafuentes.github.io/voroclustr/reference/voroclust_label.md)
+  : Re-Apply Cluster Filtering or Noise Thresholding (Stage 5 Only)
+
+## Prediction & Spatial Materialization
+
+Out-of-core Voronoi classification and terra spatial outputs.
+
+- [`predict(`*`<voroclust_model>`*`)`](https://bafuentes.github.io/voroclustr/reference/predict.voroclust_model.md)
+  : Predict Cluster Membership Using a Fitted VoroClust Model
+- [`as_spatraster()`](https://bafuentes.github.io/voroclustr/reference/as_spatraster.md)
+  : Materialize a VoroClust Model as a Categorical SpatRaster
+- [`as_spatvector()`](https://bafuentes.github.io/voroclustr/reference/as_spatvector.md)
+  : Extract VoroClust Sphere Centers as a Spatial Point SpatVector
+- [`spheres()`](https://bafuentes.github.io/voroclustr/reference/spheres.md)
+  : Extract Sphere Cover Metadata
+
+## Diagnostics, Memory & Binary Persistence
+
+Radius estimation, memory guards, and cross-session binary I/O.
+
+- [`estimate_radius()`](https://bafuentes.github.io/voroclustr/reference/estimate_radius.md)
+  : Estimate Candidate Sphere Radii for VoroClust
+- [`plot(`*`<voroclust_radius_estimate>`*`)`](https://bafuentes.github.io/voroclustr/reference/plot.voroclust_radius_estimate.md)
+  : Plot Sorted k-Nearest-Neighbor Distance Curve for Radius Selection
+- [`estimate_voroclust_memory()`](https://bafuentes.github.io/voroclustr/reference/estimate_voroclust_memory.md)
+  : Estimate Peak Memory Footprint for In-Memory VoroClust Execution
+- [`save_voroclust_bin()`](https://bafuentes.github.io/voroclustr/reference/save_voroclust_bin.md)
+  : Save a VoroClust Sphere Cover (and Optional k-d Tree) to Binary
+  Files
+- [`load_voroclust_bin()`](https://bafuentes.github.io/voroclustr/reference/load_voroclust_bin.md)
+  : Reload a Saved VoroClust Binary Sphere Cover
+- [`voroclust_build_info()`](https://bafuentes.github.io/voroclustr/reference/voroclust_build_info.md)
+  : Inspect voroclustr C++ Build Configuration
+
+# Articles
+
+### All vignettes
+
+- [Clustering high-dimensional remote sensing imagery with
+  voroclustr](https://bafuentes.github.io/voroclustr/articles/remote_sensing_clustering.md):
