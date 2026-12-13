@@ -1,0 +1,35 @@
+Package: voroclustr
+Type: Package
+Title: Scalable Density-Based Clustering with Sphere Covers
+Version: 0.1.0
+Authors@R: c(
+    person("Bryan", "Fuentes", email = "bryandrep@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0000-0003-3506-7101")),
+    person("Mohamed", "Ebeida", email = "msebeid@sandia.gov", role = c("ctb"), comment = c("VoroClust C++ algorithm author", ORCID = "0009-0008-6671-2752"))
+  )
+Description: Provides an Rcpp interface to the VoroClust scalable,
+    density-based clustering algorithm (Winovich et al., 2026,
+    <doi:10.1109/JSTARS.2026.3686609>) with terra geospatial integration for
+    high-dimensional remote sensing rasters, point clouds, and tabular datasets.
+    Uses maximal sphere covers, density-peak graph propagation, and Voronoi
+    k-d tree partitioning for in-memory and out-of-core clustering workflows.
+URL: https://bafuentes.github.io/voroclustr/, https://github.com/bafuentes/voroclustr
+BugReports: https://github.com/bafuentes/voroclustr/issues
+License: BSD_2_clause + file LICENSE
+Encoding: UTF-8
+Imports:
+    graphics,
+    Rcpp (>= 1.0.10),
+    stats,
+    terra (>= 1.7-55)
+LinkingTo:
+    Rcpp
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+SystemRequirements: C++17
+NeedsCompilation: yes
+Config/roxygen2/version: 8.1.2
+Roxygen: list(markdown = TRUE)

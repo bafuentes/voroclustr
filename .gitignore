@@ -1,0 +1,30 @@
+# R history, session, and project files
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+*.Rproj
+.workflow
+
+# Compiled C/C++ objects and shared libraries (including src/voroclustr/)
+src/*.o
+src/*.so
+src/*.dll
+src/**/*.o
+src/**/*.so
+src/**/*.dll
+src/symbols.rds
+
+# Build, check, and documentation artifacts
+*.tar.gz
+*.Rcheck/
+docs/
+Meta/
+inst/doc/
+vignettes/*.html
+vignettes/*.R
+Rplots.pdf
+
+# OS / editor noise
+.DS_Store
+*~

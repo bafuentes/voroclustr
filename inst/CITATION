@@ -1,0 +1,35 @@
+bibentry(
+  bibtype = "Article",
+  header = "To cite the VoroClust algorithm used by voroclustr use:",
+  title = "VoroClust: scalable clustering for remote sensing",
+  author = c(
+    person("Nick", "Winovich"),
+    person("Liam", "Moynihan"),
+    person("Omaima", "Abdelrahman"),
+    person("R. Derek", "West"),
+    person("Samuel", "Dauphin"),
+    person("J. Derek", "Tucker"),
+    person("Gabriel", "Huerta"),
+    person("Kristin", "Potter"),
+    person("Robert", "Forrest"),
+    person("Cynthia", "Phillips"),
+    person("Mohamed S.", "Ebeida")
+  ),
+  journal = "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  year = "2026",
+  volume = "19",
+  doi = "10.1109/JSTARS.2026.3686609"
+)
+
+bibentry(
+  bibtype = "Misc",
+  header = "To cite this R implementation of the VoroClust C++ software use:",
+  title = "voroclustr: R implementation of the VoroClust C++ software for scalable clustering of remote sensing data",
+  author = c(
+    person("Bryan", "Fuentes"),
+    person("Mohamed S.", "Ebeida")
+  ),
+  year = "2026",
+  doi = "10.11578/dc.20251107.7",
+  url = "https://github.com/sandialabs/VoroClust"
+)

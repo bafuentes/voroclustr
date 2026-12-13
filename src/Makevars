@@ -1,0 +1,22 @@
+CXX_STD = CXX17
+PKG_CPPFLAGS = -I./voroclust
+PKG_CXXFLAGS = $(SHLIB_OPENMP_CXXFLAGS) -pthread
+PKG_LIBS = $(SHLIB_OPENMP_CXXFLAGS) -pthread
+
+VOROCLUST_OBJS = \
+	voroclust/ClusteringRandomSampler.o \
+	voroclust/ClusteringSmartTree.o \
+	voroclust/ClusteringTimer.o \
+	voroclust/SphereGraph.o \
+	voroclust/ThreadPool.o \
+	voroclust/Utils.o \
+	voroclust/VoronoiClustering.o
+
+OBJECTS = $(VOROCLUST_OBJS) RcppExports.o rcpp_voroclust.o
+
+.PHONY: all clean
+
+all: $(SHLIB)
+
+clean:
+	rm -f $(OBJECTS)

@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^\.git$
+^\.gitignore$
+^\.workflow$
+^PATCHES\.md$
+^README\.Rmd$
+^docs$
+^pkgdown$
+^_pkgdown\.yml$
