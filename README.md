@@ -1,8 +1,8 @@
 # voroclustr
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/<username>/voroclustr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bafuentes/voroclustr/actions/workflows/R-CMD-check.yaml)
-[![pkgdown](https://github.com/<username>/voroclustr/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/bafuentes/voroclustr/actions/workflows/pkgdown.yaml)
+[![R-CMD-check](https://github.com/bafuentes/voroclustr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bafuentes/voroclustr/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/bafuentes/voroclustr/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/bafuentes/voroclustr/actions/workflows/pkgdown.yaml)
 [![License: BSD-2-Clause](https://img.shields.io/badge/License-BSD_2--Clause-blue.svg)](https://opensource.org/licenses/BSD-2-Clause)
 <!-- badges: end -->
 
