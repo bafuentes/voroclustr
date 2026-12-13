@@ -49,7 +49,7 @@ OpenMP is enabled automatically when supported by your toolchain):
 ``` r
 
 # install.packages("remotes")
-remotes::install_github("<username>/voroclustr")
+remotes::install_github("bafuentes/voroclustr")
 ```
 
 Verify OpenMP support and detected threads after installation:
