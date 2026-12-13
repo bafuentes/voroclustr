@@ -1,0 +1,30 @@
+url: https://bafuentes.github.io/voroclustr/
+template:
+  bootstrap: 5
+
+reference:
+  - title: Core Clustering & Modular Tuning
+    desc: End-to-end clustering and decoupled sphere-cover / propagation stages.
+    contents:
+      - voroclust
+      - voroclust_cover
+      - voroclust_propagate
+      - voroclust_label
+
+  - title: Prediction & Spatial Materialization
+    desc: Out-of-core Voronoi classification and terra spatial outputs.
+    contents:
+      - predict.voroclust_model
+      - as_spatraster
+      - as_spatvector
+      - spheres
+
+  - title: Diagnostics, Memory & Binary Persistence
+    desc: Radius estimation, memory guards, and cross-session binary I/O.
+    contents:
+      - estimate_radius
+      - plot.voroclust_radius_estimate
+      - estimate_voroclust_memory
+      - save_voroclust_bin
+      - load_voroclust_bin
+      - voroclust_build_info
