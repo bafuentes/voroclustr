@@ -6,15 +6,15 @@
 [![License: BSD-2-Clause](https://img.shields.io/badge/License-BSD_2--Clause-blue.svg)](https://opensource.org/licenses/BSD-2-Clause)
 <!-- badges: end -->
 
-`voroclustr` provides an [`Rcpp`](https://github.com/rcppcore/rcpp) interface to Sandia National Laboratories' [VoroClust](https://github.com/sandialabs/VoroClust) density-based clustering algorithm (Winovich et al., 2026) with [`terra`](https://github.com/rspatial/terra) geospatial integration for multi-band rasters, hyperspectral imagery, spatial vector attributes, and tabular matrices.
+`voroclustr` provides an [`Rcpp`](https://github.com/rcppcore/rcpp) interface to Sandia National Laboratories' [`VoroClust`](https://github.com/sandialabs/VoroClust) density-based clustering algorithm (Winovich et al., 2026) with [`terra`](https://github.com/rspatial/terra) geospatial integration for multi-band rasters, hyperspectral imagery, spatial vector attributes, and tabular matrices.
 
-`VoroClust` models cluster geometry by constructing a data-centered maximal sphere cover of radius $r$, building an overlap connectivity graph over sphere centers, propagating clusters downward from local density peaks, and resolving boundary observations via a Voronoi k-d tree partition.
+[`VoroClust`](https://github.com/sandialabs/VoroClust) models cluster geometry by constructing a data-centered maximal sphere cover of radius $r$, building an overlap connectivity graph over sphere centers, propagating clusters downward from local density peaks, and resolving boundary observations via a Voronoi k-d tree partition.
 
 **NOTE:** `voroclustr` is **NOT** an official software release by Sandia National Laboratories. The goal of `voroclustr` is just to provide a convenient wrapper of the [`VoroClust`](https://github.com/sandialabs/VoroClust) software to the `R` geospatial community. The journal article introducing `VoroClust` can be found [here](https://ieeexplore.ieee.org/abstract/document/11489482) (Winovich et al., 2026).
 
 ## Current state, use of generative AI, and next steps
 
-`voroclustr` is currently in experimental mode, but all its functions have been tested and a short vignette showcasing its use for real-world applications is available. `voroclustr` was born as a lazy Sunday mini-project to test the coding capabilities of Gemini 4 Neon. The AI agent did a pretty decent job with relatively low human input. However, one must remember that these tasks are very easy for the agent when it builds from mature, grade-A software such as [`VoroClust`](https://github.com/sandialabs/VoroClust), [`Rcpp`](https://github.com/rcppcore/rcpp) and [`terra`](https://github.com/rspatial/terra). All credit goes to the creators and contributors of these remarkable projects.
+`voroclustr` is currently in experimental mode, but all its functions have been tested and a short vignette showcasing its use for real-world applications is available [here](https://bafuentes.github.io/voroclustr/articles/remote_sensing_clustering.html). `voroclustr` was born as a lazy Sunday mini-project to test the coding capabilities of Gemini 4 Neon. The AI agent did a pretty decent job with relatively low human input. However, one must remember that these tasks are very easy for the agent when it builds from mature, grade-A software such as [`VoroClust`](https://github.com/sandialabs/VoroClust), [`Rcpp`](https://github.com/rcppcore/rcpp) and [`terra`](https://github.com/rspatial/terra). All credit goes to the creators and contributors of these remarkable projects.
 
 Next step for `voroclustr` is to put more real human effort toward a production-ready R package hosted by `CRAN`.
 
@@ -61,7 +61,10 @@ summary(mod)
 
 # Plot solution
 plot(nm$x, nm$y, col = mod$labels, pch = 3)
-points(nm$x[mod$spheres$data_index], nm$y[mod$spheres$data_index], pch = 21, col = "green", lw = 3, cex = 3)
+points(
+  nm$x[mod$spheres$data_index], nm$y[mod$spheres$data_index],
+  pch = 21, col = "green", lw = 3, cex = 3
+)
 
 ```
 
@@ -72,7 +75,7 @@ If you use `voroclustr` in published work, please cite the VoroClust methodology
 * Winovich, N., Moynihan, L., Abdelrahman, O., West, R. D., Dauphin, S., Tucker, J. D., Huerta, G., Potter, K., Forrest, R., Phillips, C., & Ebeida, M. (2026). VoroClust: Scalable Clustering for Remote Sensing. *IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing*, 19. https://doi.org/10.1109/JSTARS.2026.3686609
 
 
-* Fuentes B, Ebeida M (2026). “voroclustr: R implementation of the VoroClust C++ software for scalable clustering of remote sensing data.” <https://github.com/bafuentes/voroclustr>.
+* Fuentes B., Ebeida M. (2026). “voroclustr: R implementation of the VoroClust C++ software for scalable clustering of remote sensing data.” <https://github.com/bafuentes/voroclustr>.
 
 ## License
 

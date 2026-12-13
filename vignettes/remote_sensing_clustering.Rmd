@@ -26,13 +26,6 @@ construction depends only on `radius` and `seed`, downstream density-peak
 parameters (`detail_ceiling`, `descent_limit`, `max_clusters`,
 `noise_threshold`) can be tuned rapidly without rebuilding the cover.
 
-**NOTE:** `voroclustr` is **NOT** an official software release by Sandia
-National Laboratories. The goal of `voroclustr` is just to provide a
-convenient wrapper of `VoroClust` to the `R` geospatial community. All
-credit goes to the developers of `VoroClust`. The journal article
-introducing `VoroClust` can be found [here](https://ieeexplore.ieee.org/abstract/document/11489482)
-(Winovich et al., 2026).
-
 ## Test data
 
 The EnMAP level 2A (L2A) represents optical *hyperspectral* surface reflectance
