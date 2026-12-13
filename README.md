@@ -24,7 +24,7 @@ Install the development version from GitHub (requires a C++17 compiler; OpenMP i
 
 ```r
 # install.packages("remotes")
-remotes::install_github("<username>/voroclustr")
+remotes::install_github("bafuentes/voroclustr")
 ```
 
 Verify OpenMP support and detected threads after installation:
