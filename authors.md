@@ -31,13 +31,11 @@ Topics in Applied Earth Observations and Remote Sensing*, **19**.
 
 Fuentes B, Ebeida M (2026). “voroclustr: R implementation of the
 VoroClust C++ software for scalable clustering of remote sensing data.”
-[doi:10.11578/dc.20251107.7](https://doi.org/10.11578/dc.20251107.7).
-<https://github.com/sandialabs/VoroClust>.
+<https://github.com/bafuentes/voroclustr>.
 
     @Misc{,
       title = {voroclustr: R implementation of the VoroClust C++ software for scalable clustering of remote sensing data},
       author = {Bryan Fuentes and Mohamed S. Ebeida},
       year = {2026},
-      doi = {10.11578/dc.20251107.7},
-      url = {https://github.com/sandialabs/VoroClust},
+      url = {https://github.com/bafuentes/voroclustr},
     }

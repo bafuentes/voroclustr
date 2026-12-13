@@ -54,20 +54,72 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="voroclustr">voroclustr<a class="anchor" aria-label="anchor" href="#voroclustr"></a>
 </h1></div>
-<p>Provides an <code>Rcpp</code> interface to the <a href="https://github.com/sandialabs/VoroClust" class="external-link"><code>VoroClust</code></a> scalable, density-based clustering algorithm with <a href="https://github.com/rspatial/terra" class="external-link"><code>terra</code></a> integration for high-dimensional geospatial rasters, point clouds, and tabular datasets. Uses maximal sphere covers, density-peak graph propagation, and Voronoi k-d tree partitioning for in-memory and out-of-core clustering workflows.</p>
+<!-- badges: start -->
+
+<p><code>voroclustr</code> provides an <a href="https://github.com/rcppcore/rcpp" class="external-link"><code>Rcpp</code></a> interface to Sandia National Laboratories’ <a href="https://github.com/sandialabs/VoroClust" class="external-link">VoroClust</a> density-based clustering algorithm (Winovich et al., 2026) with <a href="https://github.com/rspatial/terra" class="external-link"><code>terra</code></a> geospatial integration for multi-band rasters, hyperspectral imagery, spatial vector attributes, and tabular matrices.</p>
+<p><code>VoroClust</code> models cluster geometry by constructing a data-centered maximal sphere cover of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, building an overlap connectivity graph over sphere centers, propagating clusters downward from local density peaks, and resolving boundary observations via a Voronoi k-d tree partition.</p>
 <p><strong>NOTE:</strong> <code>voroclustr</code> is <strong>NOT</strong> an official software release by Sandia National Laboratories. The goal of <code>voroclustr</code> is just to provide a convenient wrapper of the <a href="https://github.com/sandialabs/VoroClust" class="external-link"><code>VoroClust</code></a> software to the <code>R</code> geospatial community. The journal article introducing <code>VoroClust</code> can be found <a href="https://ieeexplore.ieee.org/abstract/document/11489482" class="external-link">here</a> (Winovich et al., 2026).</p>
-<div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
-</h2>
-<p>You can install the development version of <code>voroclustr</code> as follows:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="va">bafuentes</span><span class="op">/</span><span class="va">voroclustr</span><span class="op">)</span></span></code></pre></div>
-</div>
 <div class="section level2">
 <h2 id="current-state-use-of-generative-ai-and-next-steps">Current state, use of generative AI, and next steps<a class="anchor" aria-label="anchor" href="#current-state-use-of-generative-ai-and-next-steps"></a>
 </h2>
 <p><code>voroclustr</code> is currently in experimental mode, but all its functions have been tested and a short vignette showcasing its use for real-world applications is available. <code>voroclustr</code> was born as a lazy Sunday mini-project to test the coding capabilities of Gemini 4 Neon. The AI agent did a pretty decent job with relatively low human input. However, one must remember that these tasks are very easy for the agent when it builds from mature, grade-A software such as <a href="https://github.com/sandialabs/VoroClust" class="external-link"><code>VoroClust</code></a>, <a href="https://github.com/rcppcore/rcpp" class="external-link"><code>Rcpp</code></a> and <a href="https://github.com/rspatial/terra" class="external-link"><code>terra</code></a>. All credit goes to the creators and contributors of these remarkable projects.</p>
 <p>Next step for <code>voroclustr</code> is to put more real human effort toward a production-ready R package hosted by <code>CRAN</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>Install the development version from GitHub (requires a C++17 compiler; OpenMP is enabled automatically when supported by your toolchain):</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"&lt;username&gt;/voroclustr"</span><span class="op">)</span></span></code></pre></div>
+<p>Verify OpenMP support and detected threads after installation:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">voroclustr</span><span class="fu">::</span><span class="fu"><a href="reference/voroclust_build_info.html">voroclust_build_info</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="quick-start">Quick Start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
+</h2>
+<p>Quick example with tabular data</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bafuentes.github.io/voroclustr/">voroclustr</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Noisy moons synthetic dataset</span></span>
+<span><span class="va">nm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"noisy_moons.csv"</span>, package <span class="op">=</span> <span class="st">"voroclustr"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Estimate candidate radii in scaled feature space</span></span>
+<span><span class="va">rad</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/estimate_radius.html">estimate_radius</a></span><span class="op">(</span><span class="va">nm</span>, k <span class="op">=</span> <span class="fl">150</span>, seed <span class="op">=</span> <span class="fl">999</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rad</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Build sphere cover once (Stages 1-3)</span></span>
+<span><span class="va">cov</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/voroclust_cover.html">voroclust_cover</a></span><span class="op">(</span><span class="va">nm</span>, radius <span class="op">=</span> <span class="va">rad</span><span class="op">$</span><span class="va">candidates</span><span class="op">[</span><span class="st">"moderate"</span><span class="op">]</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Tune density-peak propagation and noise filtering without rebuilding the cover (Stages 4-5)</span></span>
+<span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/voroclust_propagate.html">voroclust_propagate</a></span><span class="op">(</span></span>
+<span>  <span class="va">cov</span>,</span>
+<span>  detail_ceiling <span class="op">=</span> <span class="fl">0.85</span>,</span>
+<span>  descent_limit <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>  noise_threshold <span class="op">=</span> <span class="fl">0.05</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Plot solution</span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">nm</span><span class="op">$</span><span class="va">x</span>, <span class="va">nm</span><span class="op">$</span><span class="va">y</span>, col <span class="op">=</span> <span class="va">mod</span><span class="op">$</span><span class="va">labels</span>, pch <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/lines.html" class="external-link">points</a></span><span class="op">(</span><span class="va">nm</span><span class="op">$</span><span class="va">x</span><span class="op">[</span><span class="va">mod</span><span class="op">$</span><span class="va">spheres</span><span class="op">$</span><span class="va">data_index</span><span class="op">]</span>, <span class="va">nm</span><span class="op">$</span><span class="va">y</span><span class="op">[</span><span class="va">mod</span><span class="op">$</span><span class="va">spheres</span><span class="op">$</span><span class="va">data_index</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">21</span>, col <span class="op">=</span> <span class="st">"green"</span>, lw <span class="op">=</span> <span class="fl">3</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
+</h2>
+<p>If you use <code>voroclustr</code> in published work, please cite the VoroClust methodology paper and upstream software release (also available via <code>citation("voroclustr")</code>):</p>
+<ul>
+<li><p>Winovich, N., Moynihan, L., Abdelrahman, O., West, R. D., Dauphin, S., Tucker, J. D., Huerta, G., Potter, K., Forrest, R., Phillips, C., &amp; Ebeida, M. (2026). VoroClust: Scalable Clustering for Remote Sensing. <em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em>, 19. <a href="https://doi.org/10.1109/JSTARS.2026.3686609" class="external-link uri">https://doi.org/10.1109/JSTARS.2026.3686609</a></p></li>
+<li><p>Fuentes B, Ebeida M (2026). “voroclustr: R implementation of the VoroClust C++ software for scalable clustering of remote sensing data.” <a href="https://github.com/bafuentes/voroclustr" class="external-link uri">https://github.com/bafuentes/voroclustr</a>.</p></li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
+</h2>
+<p><code>voroclustr</code> is released under the <strong>BSD 2-Clause License</strong>. The vendored and C++ core under <code>src/voroclustr/</code> retains Sandia National Laboratories’ original BSD-2-Clause copyright notice; see <code>LICENSE</code> and <code>inst/COPYRIGHTS</code> for details.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
@@ -103,7 +155,14 @@
 </ul>
 </div>
 
-
+<div class="dev-status">
+<h2 data-toc-skip>Dev status</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/bafuentes/voroclustr/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/%3Cusername%3E/voroclustr/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://github.com/bafuentes/voroclustr/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/%3Cusername%3E/voroclustr/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a></li>
+<li><a href="https://opensource.org/licenses/BSD-2-Clause" class="external-link"><img src="https://img.shields.io/badge/License-BSD_2--Clause-blue.svg" alt="License: BSD-2-Clause"></a></li>
+</ul>
+</div>
 
   </aside>
 </div>
