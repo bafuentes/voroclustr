@@ -11,14 +11,6 @@ downstream density-peak parameters (`detail_ceiling`, `descent_limit`,
 `max_clusters`, `noise_threshold`) can be tuned rapidly without
 rebuilding the cover.
 
-**NOTE:** `voroclustr` is **NOT** an official software release by Sandia
-National Laboratories. The goal of `voroclustr` is just to provide a
-convenient wrapper of `VoroClust` to the `R` geospatial community. All
-credit goes to the developers of `VoroClust`. The journal article
-introducing `VoroClust` can be found
-[here](https://ieeexplore.ieee.org/abstract/document/11489482) (Winovich
-et al., 2026).
-
 ## Test data
 
 The EnMAP level 2A (L2A) represents optical *hyperspectral* surface
@@ -235,7 +227,7 @@ ooc$clusters
 #> resolution  : 30, 30  (x, y)
 #> extent      : 697125, 701145, 4328355, 4331625  (xmin, xmax, ymin, ymax)
 #> coord. ref. : WGS 84 / UTM zone 10N (EPSG:32610)
-#> source      : file21d16d386860.tif
+#> source      : file21d3408b91c8.tif
 #> names       :   cluster, voronoi_dist
 #> min values  :     Noise,            0
 #> max values  : Cluster 2,     2.359675

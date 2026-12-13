@@ -2,17 +2,17 @@
 
 `voroclustr` provides an [`Rcpp`](https://github.com/rcppcore/rcpp)
 interface to Sandia National Laboratories’
-[VoroClust](https://github.com/sandialabs/VoroClust) density-based
+[`VoroClust`](https://github.com/sandialabs/VoroClust) density-based
 clustering algorithm (Winovich et al., 2026) with
 [`terra`](https://github.com/rspatial/terra) geospatial integration for
 multi-band rasters, hyperspectral imagery, spatial vector attributes,
 and tabular matrices.
 
-`VoroClust` models cluster geometry by constructing a data-centered
-maximal sphere cover of radius $`r`$, building an overlap connectivity
-graph over sphere centers, propagating clusters downward from local
-density peaks, and resolving boundary observations via a Voronoi k-d
-tree partition.
+[`VoroClust`](https://github.com/sandialabs/VoroClust) models cluster
+geometry by constructing a data-centered maximal sphere cover of radius
+$`r`$, building an overlap connectivity graph over sphere centers,
+propagating clusters downward from local density peaks, and resolving
+boundary observations via a Voronoi k-d tree partition.
 
 **NOTE:** `voroclustr` is **NOT** an official software release by Sandia
 National Laboratories. The goal of `voroclustr` is just to provide a
@@ -27,12 +27,13 @@ et al., 2026).
 
 `voroclustr` is currently in experimental mode, but all its functions
 have been tested and a short vignette showcasing its use for real-world
-applications is available. `voroclustr` was born as a lazy Sunday
-mini-project to test the coding capabilities of Gemini 4 Neon. The AI
-agent did a pretty decent job with relatively low human input. However,
-one must remember that these tasks are very easy for the agent when it
-builds from mature, grade-A software such as
-[`VoroClust`](https://github.com/sandialabs/VoroClust),
+applications is available
+[here](https://bafuentes.github.io/voroclustr/articles/remote_sensing_clustering.html).
+`voroclustr` was born as a lazy Sunday mini-project to test the coding
+capabilities of Gemini 4 Neon. The AI agent did a pretty decent job with
+relatively low human input. However, one must remember that these tasks
+are very easy for the agent when it builds from mature, grade-A software
+such as [`VoroClust`](https://github.com/sandialabs/VoroClust),
 [`Rcpp`](https://github.com/rcppcore/rcpp) and
 [`terra`](https://github.com/rspatial/terra). All credit goes to the
 creators and contributors of these remarkable projects.
@@ -88,7 +89,10 @@ summary(mod)
 
 # Plot solution
 plot(nm$x, nm$y, col = mod$labels, pch = 3)
-points(nm$x[mod$spheres$data_index], nm$y[mod$spheres$data_index], pch = 21, col = "green", lw = 3, cex = 3)
+points(
+  nm$x[mod$spheres$data_index], nm$y[mod$spheres$data_index],
+  pch = 21, col = "green", lw = 3, cex = 3
+)
 ```
 
 ## Citation
@@ -103,7 +107,7 @@ methodology paper and upstream software release (also available via
   *IEEE Journal of Selected Topics in Applied Earth Observations and
   Remote Sensing*, 19. <https://doi.org/10.1109/JSTARS.2026.3686609>
 
-- Fuentes B, Ebeida M (2026). “voroclustr: R implementation of the
+- Fuentes B., Ebeida M. (2026). “voroclustr: R implementation of the
   VoroClust C++ software for scalable clustering of remote sensing
   data.” <https://github.com/bafuentes/voroclustr>.
 
