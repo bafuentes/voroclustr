@@ -30,6 +30,5 @@ bibentry(
     person("Mohamed S.", "Ebeida")
   ),
   year = "2026",
-  doi = "10.11578/dc.20251107.7",
-  url = "https://github.com/sandialabs/VoroClust"
+  url = "https://github.com/bafuentes/voroclustr"
 )
