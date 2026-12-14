@@ -227,7 +227,7 @@ ooc$clusters
 #> resolution  : 30, 30  (x, y)
 #> extent      : 697125, 701145, 4328355, 4331625  (xmin, xmax, ymin, ymax)
 #> coord. ref. : WGS 84 / UTM zone 10N (EPSG:32610)
-#> source      : file21df266fbbd0.tif
+#> source      : file228b130378a4.tif
 #> names       : cluster, voronoi_dist
 #> min values  :       0,            0
 #> max values  :       2,     2.359675

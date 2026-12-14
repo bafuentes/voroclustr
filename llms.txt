@@ -4,7 +4,7 @@
 ![](reference/figures/vorologo.png)  
 
 `voroclustr` provides an [`Rcpp`](https://github.com/rcppcore/rcpp)
-interface to [`VoroClust`](https://github.com/sandialabs/VoroClust)
+interface to the [`VoroClust`](https://github.com/sandialabs/VoroClust)
 density-based clustering algorithm (Winovich et al., 2026) with
 [`terra`](https://github.com/rspatial/terra) geospatial integration for
 multi-band rasters, hyperspectral imagery, spatial vector attributes or
@@ -52,7 +52,7 @@ production-ready R package hosted by `CRAN`.
 ## Installation
 
 Install the development version from GitHub (requires a C++17 compiler;
-OpenMP is enabled automatically when supported by your toolchain):
+OpenMP is enabled automatically when supported by the toolchain):
 
 ``` r
 
@@ -111,7 +111,7 @@ voroclust_model <- voroclust_propagate(
 tree_pc$cluster <- voroclust_model$labels
 
 # Plot clustered point cloud
-lattice::cloud(
+cloud(
   z ~ x * y,  data = as.data.frame(tree_pc),
   groups = cluster,
   par.settings = list(
