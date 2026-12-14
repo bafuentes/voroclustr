@@ -10,7 +10,7 @@
 <img src="man/figures/vorologo.png" align="right" width="330" height="300"/>
 <br clear="left"/>
 
-`voroclustr` provides an [`Rcpp`](https://github.com/rcppcore/rcpp) interface to [`VoroClust`](https://github.com/sandialabs/VoroClust) density-based clustering algorithm (Winovich et al., 2026) with [`terra`](https://github.com/rspatial/terra) geospatial integration for multi-band rasters, hyperspectral imagery, spatial vector attributes or coordinates, and tabular matrices. [`VoroClust`](https://github.com/sandialabs/VoroClust) is software from Sandia National Laboratories.
+`voroclustr` provides an [`Rcpp`](https://github.com/rcppcore/rcpp) interface to the [`VoroClust`](https://github.com/sandialabs/VoroClust) density-based clustering algorithm (Winovich et al., 2026) with [`terra`](https://github.com/rspatial/terra) geospatial integration for multi-band rasters, hyperspectral imagery, spatial vector attributes or coordinates, and tabular matrices. [`VoroClust`](https://github.com/sandialabs/VoroClust) is software from Sandia National Laboratories.
 
 [`VoroClust`](https://github.com/sandialabs/VoroClust) models cluster geometry by constructing a data-centered maximal sphere cover of radius $r$, building an overlap connectivity graph over sphere centers, propagating clusters downward from local density peaks, and resolving boundary observations via a Voronoi k-d tree partition.
 
@@ -26,7 +26,7 @@ Next step for `voroclustr` is to put more human effort toward a production-ready
 
 ## Installation
 
-Install the development version from GitHub (requires a C++17 compiler; OpenMP is enabled automatically when supported by your toolchain):
+Install the development version from GitHub (requires a C++17 compiler; OpenMP is enabled automatically when supported by the toolchain):
 
 ```r
 # install.packages("remotes")
@@ -80,7 +80,7 @@ voroclust_model <- voroclust_propagate(
 tree_pc$cluster <- voroclust_model$labels
 
 # Plot clustered point cloud
-lattice::cloud(
+cloud(
   z ~ x * y,  data = as.data.frame(tree_pc),
   groups = cluster,
   par.settings = list(
