@@ -44,8 +44,7 @@ distance to the nearest enabled sphere center (as a 2nd raster layer for
 \item{noise_as_na}{Logical; for geospatial outputs, converts noise labels to
 \code{NA_integer_}.}
 
-\item{layer_name}{For \code{SpatRaster}, output cluster layer and RAT column name
-(default \code{cluster}).}
+\item{layer_name}{For \code{SpatRaster}, output cluster layer (default \code{cluster}).}
 
 \item{dist_layer_name}{For \code{SpatRaster} with \code{return_distance = TRUE}, name
 of the distance layer (default \code{voronoi_dist}).}
@@ -72,7 +71,7 @@ name for nearest-sphere distances (default \code{voronoi_dist}).}
 For \code{matrix}/\code{data.frame}: an integer vector of cluster assignments
 (or \code{list(labels = ..., distance = ...)} when \code{return_distance = TRUE}).
 For \code{SpatVector}: a deep-copied \code{terra::SpatVector}. For \code{SpatRaster}: a
-1-layer categorical \code{terra::SpatRaster} (or 2-layer \code{SpatRaster} when
+1-layer integer \code{terra::SpatRaster} (or 2-layer \code{SpatRaster} when
 \code{return_distance = TRUE}).
 }
 \description{

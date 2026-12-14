@@ -1,4 +1,5 @@
 make_synthetic_raster <- function(nrow = 24L, ncol = 24L, nlyr = 4L, seed = 42L) {
+
   set.seed(seed)
   ncell <- nrow * ncol
   r <- terra::rast(
@@ -34,9 +35,11 @@ make_synthetic_raster <- function(nrow = 24L, ncol = 24L, nlyr = 4L, seed = 42L)
 
   terra::values(r) <- mat
   list(raster = r, na_cells = na_cells, outlier_cells = outlier_cells)
+
 }
 
-test_that("voroclust.SpatRaster preserves CRS, extent, NA mask, and builds categorical RAT", {
+test_that("voroclust.SpatRaster preserves CRS, extent, and NA mask", {
+
   fix <- make_synthetic_raster(nrow = 24L, ncol = 24L, nlyr = 4L, seed = 101L)
   res <- voroclust(
     fix$raster,
@@ -58,13 +61,6 @@ test_that("voroclust.SpatRaster preserves CRS, extent, NA mask, and builds categ
   expect_equal(as.vector(terra::ext(r_cl)), as.vector(terra::ext(fix$raster)))
   expect_true(terra::same.crs(r_cl, fix$raster))
 
-  # Categorical RAT check
-  expect_true(terra::is.factor(r_cl))
-  rat <- terra::levels(r_cl)[[1L]]
-  expect_equal(names(rat)[2L], "cluster")
-  expect_true("Noise" %in% rat$cluster)
-  expect_equal(mod$n_clusters, 3L)
-
   # Exact NA inheritance and 0L noise assignment
   vals <- as.integer(terra::values(r_cl, mat = FALSE))
   expect_true(all(is.na(vals[fix$na_cells])))
@@ -78,10 +74,11 @@ test_that("voroclust.SpatRaster preserves CRS, extent, NA mask, and builds categ
   expect_true(all(is.na(vals_nona[c(fix$na_cells, fix$outlier_cells)])))
   expect_setequal(unique(vals_nona[!is.na(vals_nona)]), 1:3)
   expect_equal(names(r_nona), "pyrome")
-  expect_false("Noise" %in% terra::levels(r_nona)[[1L]]$pyrome)
+  
 })
 
 test_that("voroclust.SpatRaster writes disk-backed GeoTIFF preserving RAT and values", {
+
   fix <- make_synthetic_raster(nrow = 18L, ncol = 18L, nlyr = 3L, seed = 7L)
   tif <- tempfile(fileext = ".tif")
   on.exit(unlink(c(tif, paste0(tif, ".aux.xml"))), add = TRUE)
@@ -104,9 +101,11 @@ test_that("voroclust.SpatRaster writes disk-backed GeoTIFF preserving RAT and va
     as.integer(terra::values(r_disk, mat = FALSE))
   )
   expect_true(all(is.na(terra::values(r_reopen, mat = FALSE)[fix$na_cells])))
+
 })
 
 test_that("simulated hyperspectral SpatRaster (D > 100) clusters cleanly via brute-force path", {
+
   fix <- make_synthetic_raster(nrow = 15L, ncol = 15L, nlyr = 105L, seed = 31L)
   res <- voroclust(
     fix$raster,
@@ -122,9 +121,11 @@ test_that("simulated hyperspectral SpatRaster (D > 100) clusters cleanly via bru
   vals <- as.integer(terra::values(res$clusters, mat = FALSE))
   expect_true(all(is.na(vals[fix$na_cells])))
   expect_setequal(unique(vals[!is.na(vals)]), 1:3)
+
 })
 
 test_that("modular SpatRaster cover -> propagate -> as_spatraster & as_spatvector + RDS round-trip", {
+
   fix <- make_synthetic_raster(nrow = 18L, ncol = 18L, nlyr = 3L, seed = 44L)
   cov <- voroclust_cover(fix$raster, radius = 0.7, scale = "zscore", seed = 12L)
   expect_s3_class(cov, "voroclust_cover")
@@ -163,9 +164,11 @@ test_that("modular SpatRaster cover -> propagate -> as_spatraster & as_spatvecto
     as.integer(terra::values(r1, mat = FALSE))
   )
   expect_equal(unname(terra::crds(sv_reloaded)), unname(terra::crds(sv_all)))
+
 })
 
 test_that("voroclust.SpatVector and predict() work on points and polygons without mutating input", {
+
   set.seed(202L)
   n_per <- 60L
   x1 <- c(rnorm(n_per, 0, 0.2), rnorm(n_per, 5, 0.2), rnorm(n_per, -5, 0.2))
@@ -222,9 +225,11 @@ test_that("voroclust.SpatVector and predict() work on points and polygons withou
   v_poly_cl <- voroclust(v_poly, radius = 0.7, vars = c("b1", "b2"), seed = 77L, return_model = TRUE)
   expect_equal(v_poly_cl$model$n_clusters, 2L)
   expect_s4_class(as_spatvector(v_poly_cl$model), "SpatVector")
+
 })
 
 test_that("memory budget guard triggers cleanly when raster footprint exceeds budget", {
+
   fix <- make_synthetic_raster(nrow = 20L, ncol = 20L, nlyr = 4L, seed = 9L)
   expect_gt(estimate_voroclust_memory(1e7, 50, "auto"), 1e9)
 
@@ -235,4 +240,5 @@ test_that("memory budget guard triggers cleanly when raster footprint exceeds bu
       "exceeds"
     )
   }
+  
 })

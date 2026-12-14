@@ -9,3 +9,5 @@
 ^docs$
 ^pkgdown$
 ^_pkgdown\.yml$
+^src/.*\.(o|so|dll)$
+^src/symbols\.rds$

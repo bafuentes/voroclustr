@@ -3,7 +3,7 @@
 \name{as_spatraster}
 \alias{as_spatraster}
 \alias{as_spatraster.voroclust_model}
-\title{Materialize a VoroClust Model as a Categorical SpatRaster}
+\title{Materialize a VoroClust Model as a SpatRaster}
 \usage{
 as_spatraster(x, ...)
 
@@ -24,7 +24,7 @@ as_spatraster(x, ...)
 
 \item{noise_as_na}{Logical; if \code{TRUE}, converts noise pixels (\code{0L}, or \code{-1L} when \code{zero_based = TRUE}) to \code{NA_integer_}.}
 
-\item{layer_name}{Character scalar naming the output raster layer and RAT category column (default \code{cluster}).}
+\item{layer_name}{Character scalar naming the output raster layer (default \code{cluster}).}
 
 \item{filename}{Optional output file path passed to \code{\link[terra:writeRaster]{terra::writeRaster()}}.}
 
@@ -33,11 +33,29 @@ as_spatraster(x, ...)
 \item{wopt}{Optional list of additional writing options passed to \code{\link[terra:writeRaster]{terra::writeRaster()}}.}
 }
 \value{
-A single-layer categorical \code{terra::SpatRaster}.
+A single-layer \code{terra::SpatRaster} of integer type.
 }
 \description{
-Converts cluster assignments from a \code{voroclust_model} fitted on a full
-\code{terra::SpatRaster} into a single-layer categorical \code{SpatRaster} with a
-Raster Attribute Table (RAT), preserving CRS, extent, resolution, and input
-\code{NA} masks.
+Converts cluster assignments from a \code{voroclust_model} fitted on a full (multi-layer)
+\code{terra::SpatRaster} into a single-layer \code{SpatRaster}, preserving CRS, extent, resolution,
+and input \code{NA} masks.
+}
+\examples{
+library(terra)
+
+r <- rast(
+  logo_path <- system.file("ex/logo.tif", package = "terra")
+)
+vc_cover <- voroclust_cover(
+  r, radius = 20, seed = 333
+)
+vc_prop <- voroclust_propagate(
+  vc_cover, detail_ceiling = 0.55, descent_limit = 0.10, noise_threshold = 0.01
+)
+vc_rast <- as_spatraster(
+  vc_prop, r
+)
+
+plot(vc_rast)
+
 }

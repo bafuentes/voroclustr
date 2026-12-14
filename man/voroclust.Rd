@@ -161,8 +161,7 @@ streamed \code{SpatRaster} prediction.}
 \item{noise_as_na}{Logical; for \code{SpatRaster} and \code{SpatVector}, converts noise
 assignments (\code{0L} or \code{-1L}) to \code{NA_integer_} in the geospatial output.}
 
-\item{layer_name}{For \code{SpatRaster}, output layer and RAT category column
-name (default \code{cluster}).}
+\item{layer_name}{For \code{SpatRaster}, output layer name (default \code{cluster}).}
 
 \item{filename}{For \code{SpatRaster}, optional output file path for GeoTIFF or
 other GDAL-supported raster formats.}
@@ -185,7 +184,7 @@ to cluster on (\code{NULL} uses all numeric/integer columns).}
 vector (default \code{cluster}).}
 }
 \value{
-A \code{voroclust_model} for \code{matrix}/\code{data.frame}; a categorical
+A \code{voroclust_model} for \code{matrix}/\code{data.frame}; an integer
 \code{terra::SpatRaster} (or \code{list(clusters = ..., model = ...)}) for
 \code{SpatRaster}; a \code{terra::SpatVector} (or \code{list(vectors = ..., model = ...)})
 for \code{SpatVector}.

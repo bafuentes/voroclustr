@@ -51,7 +51,7 @@ r <- rast(system.file("extdata", "mosquito.tif", package = "voroclustr"))
 plotRGB(abs(r[[c(48, 29, 12)]]), scale = 2500)
 ```
 
-## Selecting a Starting Sphere Radius
+## Selecting a starting sphere radius
 
 Because VoroClust uses Euclidean balls, multi-band stacks with heterogeneous
 units should be scaled (`zscore` or `minmax`). `estimate_radius()` computes
@@ -70,11 +70,11 @@ rad_est
 plot(rad_est)
 ```
 
-## Modular Cover Building & Rapid Hyperparameter Tuning
+## Sphere cover & quick parameter tuning
 
-Build the sphere cover once with `voroclust_cover()`, then evaluate multiple
-`detail_ceiling`, `descent_limit`, `max_clusters`, or `noise_threshold`
-settings instantaneously with `voroclust_propagate()` and `voroclust_label()`.
+The sphere cover just need to be built once with `voroclust_cover()`, then
+multiple `detail_ceiling`, `descent_limit`, `max_clusters`, or `noise_threshold`
+settings can be evaluated with `voroclust_propagate()` and `voroclust_label()`.
 By default, active clusters are numbered `1..$K$` (ordered by descending size),
 noise pixels are labeled `0L`, and input `NAs` are inherited as `NA`.
 
@@ -98,7 +98,7 @@ cov_clust <- voroclust_propagate(
 )
 summary(cov_clust)
 
-# Materialize as a categorical SpatRaster with raster attribute table
+# Materialize as a single-layer SpatRaster of integer type
 r_clusters <- as_spatraster(cov_clust, layer_name = "Clusters")
 
 # Plot R-G-B and clustering solution
@@ -108,7 +108,7 @@ plot(r_clusters, mar = 0, axes = FALSE)
 
 # # Cluster 1 seems to match the burned area footprint
 r_fire <- sieve(r_clusters, threshold = 90, directions = 4)
-r_fire <- subst(r_fire, from = "Cluster 1", to = 1L, others = NA)
+r_fire <- subst(r_fire, from = 1L, to = 1L, others = NA)
 par(mfrow = c(1, 1))
 plotRGB(abs(r[[c(48, 29, 12)]]), scale = 2500)
 polys(as.polygons(r_fire), lwd = 3)
@@ -171,11 +171,11 @@ plot(ooc$clusters, mar = c(2,2,2,6))
 
 ## Persistence Across R Sessions
 
-Fitted voroclust_model objects serialize cleanly with standard `saveRDS()` or
-`readRDS()` (rebuilding their lightweight Voronoi k-d tree transparently on the
+Fitted voroclust_model objects serialize with standard `saveRDS()` or
+`readRDS()` (rebuilding their lightweight Voronoi k-d tree on the
 next `predict()` call), while `save_voroclust_bin()` or `load_voroclust_bin()`
-persist the full sphere cover in VoroClust's native `.bin` format for
-cross-session parameter sweeps.
+persist the full sphere cover in VoroClust's native `.bin` format for future
+sessions.
 
 ```{r}
 rds_path <- tempfile(fileext = ".rds")
@@ -193,4 +193,4 @@ unlink(c(out_tif, paste0(out_tif, ".aux.xml"), rds_path))
 
 ## References
 
-N. Winovich et al., "VoroClust: Scalable Clustering for Remote Sensing," in IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, vol. 19, pp. 15071-15089, 2026, doi: 10.1109/JSTARS.2026.3686609.
+Winovich, N., Moynihan, L., Abdelrahman, O., West, R. D., Dauphin, S., Tucker, J. D., Huerta, G., Potter, K., Forrest, R., Phillips, C., & Ebeida, M. (2026). VoroClust: Scalable Clustering for Remote Sensing. *IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing*, 19. https://doi.org/10.1109/JSTARS.2026.3686609

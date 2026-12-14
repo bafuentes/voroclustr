@@ -38,8 +38,7 @@ ensure_predictor_xptr <- function(object) {
 #'   `threads`).
 #' @param noise_as_na Logical; for geospatial outputs, converts noise labels to
 #'   `NA_integer_`.
-#' @param layer_name For `SpatRaster`, output cluster layer and RAT column name
-#'   (default `cluster`).
+#' @param layer_name For `SpatRaster`, output cluster layer (default `cluster`).
 #' @param dist_layer_name For `SpatRaster` with `return_distance = TRUE`, name
 #'   of the distance layer (default `voronoi_dist`).
 #' @param filename For `SpatRaster`, optional output file path for chunked disk
@@ -57,7 +56,7 @@ ensure_predictor_xptr <- function(object) {
 #' @return For `matrix`/`data.frame`: an integer vector of cluster assignments
 #'   (or `list(labels = ..., distance = ...)` when `return_distance = TRUE`).
 #'   For `SpatVector`: a deep-copied `terra::SpatVector`. For `SpatRaster`: a
-#'   1-layer categorical `terra::SpatRaster` (or 2-layer `SpatRaster` when
+#'   1-layer integer `terra::SpatRaster` (or 2-layer `SpatRaster` when
 #'   `return_distance = TRUE`).
 #' @export
 predict.voroclust_model <- function(

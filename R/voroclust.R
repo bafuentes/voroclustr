@@ -51,8 +51,7 @@
 #'   `NA_integer_`.
 #' @param noise_as_na Logical; for `SpatRaster` and `SpatVector`, converts noise
 #'   assignments (`0L` or `-1L`) to `NA_integer_` in the geospatial output.
-#' @param layer_name For `SpatRaster`, output layer and RAT category column
-#'   name (default `cluster`).
+#' @param layer_name For `SpatRaster`, output layer name (default `cluster`).
 #' @param filename For `SpatRaster`, optional output file path for GeoTIFF or
 #'   other GDAL-supported raster formats.
 #' @param overwrite Logical; overwrite existing `filename` if `TRUE`.
@@ -69,7 +68,7 @@
 #' @param verbose Logical; print C++ stage timings.
 #' @param ... Additional arguments passed to S3 methods.
 #'
-#' @return A `voroclust_model` for `matrix`/`data.frame`; a categorical
+#' @return A `voroclust_model` for `matrix`/`data.frame`; an integer
 #'   `terra::SpatRaster` (or `list(clusters = ..., model = ...)`) for
 #'   `SpatRaster`; a `terra::SpatVector` (or `list(vectors = ..., model = ...)`)
 #'   for `SpatVector`.

@@ -11,7 +11,12 @@
 #'
 #' @return Estimated peak memory in bytes (numeric scalar).
 #' @export
-estimate_voroclust_memory <- function(n_obs, n_dim, use_data_tree = "auto") {
+estimate_voroclust_memory <- function(
+  n_obs,
+  n_dim,
+  use_data_tree = "auto"
+) {
+
   n_obs <- as.numeric(n_obs)
   n_dim <- as.numeric(n_dim)
   tree_mode <- resolve_tree_mode(use_data_tree)
@@ -26,10 +31,16 @@ estimate_voroclust_memory <- function(n_obs, n_dim, use_data_tree = "auto") {
   }
 
   bytes
+
 }
 
 #' @keywords internal
-check_memory_budget <- function(n_obs, n_dim, use_data_tree = "auto", max_mem_fraction = 0.75) {
+check_memory_budget <- function(
+  n_obs, n_dim,
+  use_data_tree = "auto",
+  max_mem_fraction = 0.75
+) {
+
   if (!is.numeric(max_mem_fraction) || length(max_mem_fraction) != 1L ||
       !is.finite(max_mem_fraction) || max_mem_fraction <= 0 || max_mem_fraction > 1) {
     stop("'max_mem_fraction' must be a finite number in (0, 1].", call. = FALSE)
@@ -61,27 +72,36 @@ check_memory_budget <- function(n_obs, n_dim, use_data_tree = "auto", max_mem_fr
   }
 
   invisible(est_bytes)
+
 }
 
 #' @keywords internal
-check_raster_memory_budget <- function(x, use_data_tree = "auto", max_mem_fraction = 0.75) {
+check_raster_memory_budget <- function(
+  x, use_data_tree = "auto", max_mem_fraction = 0.75
+) {
+
   check_memory_budget(
     n_obs = terra::ncell(x),
     n_dim = terra::nlyr(x),
     use_data_tree = use_data_tree,
     max_mem_fraction = max_mem_fraction
   )
+
 }
 
 #' @keywords internal
 with_local_seed <- function(seed, expr) {
+
   if (is.null(seed)) {
     return(force(expr))
   }
+
   has_seed <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+
   if (has_seed) {
     old_seed <- get(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
   }
+
   on.exit(
     {
       if (has_seed) {
@@ -92,14 +112,18 @@ with_local_seed <- function(seed, expr) {
     },
     add = TRUE
   )
+
   set.seed(as.integer(seed))
   force(expr)
+
 }
 
 #' @keywords internal
 resolve_raster_scale_scope <- function(
-    scale = c("none", "zscore", "minmax", "iqr", "mad"),
-    scale_scope = c("auto", "global", "sample")) {
+  scale = c("none", "zscore", "minmax", "iqr", "mad"),
+  scale_scope = c("auto", "global", "sample")
+) {
+
   scale <- match.arg(scale)
   scale_scope <- match.arg(scale_scope)
 
@@ -119,10 +143,15 @@ resolve_raster_scale_scope <- function(
   }
 
   if (scale_scope == "auto") "global" else scale_scope
+
 }
 
 #' @keywords internal
-compute_scale_params_raster <- function(x, scale = c("none", "zscore", "minmax", "iqr", "mad")) {
+compute_scale_params_raster <- function(
+  x,
+  scale = c("none", "zscore", "minmax", "iqr", "mad")
+) {
+
   scale <- match.arg(scale)
   if (scale == "none") {
     return(list(method = "none", center = numeric(0), scale = numeric(0)))
@@ -174,10 +203,12 @@ compute_scale_params_raster <- function(x, scale = c("none", "zscore", "minmax",
     center = center,
     scale = sc
   )
+
 }
 
 #' @keywords internal
 resolve_sample_size <- function(sample, ncell) {
+
   if (!is.numeric(sample) || length(sample) != 1L || !is.finite(sample) || sample <= 0) {
     stop("'sample' must be NULL, a fraction in (0, 1), or a positive integer cell count.", call. = FALSE)
   }
@@ -199,10 +230,17 @@ resolve_sample_size <- function(sample, ncell) {
   }
 
   as.numeric(n_target)
+
 }
 
 #' @keywords internal
-sample_raster_cells <- function(x, sample, method = c("regular", "random"), seed = NULL) {
+sample_raster_cells <- function(
+  x,
+  sample,
+  method = c("regular", "random"),
+  seed = NULL
+) {
+
   method <- match.arg(method)
   n_target <- resolve_sample_size(sample, terra::ncell(x))
   n_lyr <- terra::nlyr(x)
@@ -237,10 +275,12 @@ sample_raster_cells <- function(x, sample, method = c("regular", "random"), seed
   colnames(mat) <- names(x)
 
   list(mat = mat, cell_indices = cell_indices)
+
 }
 
 #' @keywords internal
 extract_raster_spatial_meta <- function(x, cell_indices = NULL) {
+
   list(
     type = "SpatRaster",
     nrow = as.integer(terra::nrow(x)),
@@ -252,10 +292,12 @@ extract_raster_spatial_meta <- function(x, cell_indices = NULL) {
     layer_names = names(x),
     cell_indices = cell_indices
   )
+
 }
 
 #' @keywords internal
 extract_vector_spatial_meta <- function(x, vars) {
+
   coords <- tryCatch(
     {
       gtype <- terra::geomtype(x)
@@ -281,10 +323,12 @@ extract_vector_spatial_meta <- function(x, vars) {
     vars = vars,
     coords = coords
   )
+
 }
 
 #' @keywords internal
 template_from_spatial_meta <- function(meta) {
+
   if (is.null(meta) || !identical(meta$type, "SpatRaster")) {
     stop("Object does not contain SpatRaster spatial metadata.", call. = FALSE)
   }
@@ -299,47 +343,37 @@ template_from_spatial_meta <- function(meta) {
     crs = meta$crs,
     nlyrs = 1L
   )
+
 }
 
 #' @keywords internal
-resolve_raster_datatype <- function(present_vals) {
-  if (length(present_vals) == 0L) {
-    return("INT2S")
-  }
-  max_abs <- max(abs(present_vals))
-  if (max_abs <= 32767L) "INT2S" else "INT4S"
+model_max_abs_label <- function(x) {
+
+  max_id <- if (isTRUE(x$zero_based)) max(0L, as.integer(x$n_raw_clusters) - 1L) else as.integer(x$n_clusters)
+  max(abs(as.integer(x$noise_label)), max_id)
+
 }
 
 #' @keywords internal
-build_cluster_rat <- function(present_vals, noise_label, noise_as_na = FALSE, layer_name = "cluster") {
-  if (length(present_vals) == 0L) {
-    return(NULL)
-  }
-  present_vals <- sort(unique(as.integer(present_vals)))
-  lbls <- ifelse(
-    !isTRUE(noise_as_na) & present_vals == as.integer(noise_label),
-    "Noise",
-    paste("Cluster", present_vals)
-  )
-  rat <- data.frame(
-    value = present_vals,
-    label = lbls,
-    stringsAsFactors = FALSE
-  )
-  names(rat)[2L] <- layer_name
-  rat
+resolve_raster_datatype <- function(max_abs_label) {
+
+  if (!is.finite(max_abs_label) || max_abs_label > 32767L) "INT4S" else "INT2S"
+
 }
 
 #' @keywords internal
 build_cluster_raster <- function(
-    labels,
-    template,
-    noise_label = 0L,
-    noise_as_na = FALSE,
-    layer_name = "cluster",
-    filename = "",
-    overwrite = FALSE,
-    wopt = list()) {
+  labels,
+  template,
+  noise_label = 0L,
+  noise_as_na = FALSE,
+  max_abs_label = NULL,
+  layer_name = "cluster",
+  filename = "",
+  overwrite = FALSE,
+  wopt = list()
+) {
+
   if (length(labels) != terra::ncell(template)) {
     stop(
       sprintf(
@@ -350,28 +384,22 @@ build_cluster_raster <- function(
     )
   }
 
-  vals <- as.integer(labels)
+  vals <- if (is.integer(labels)) labels else as.integer(labels)
   if (isTRUE(noise_as_na)) {
-    vals[!is.na(vals) & vals == as.integer(noise_label)] <- NA_integer_
+    noise_idx <- which(vals == as.integer(noise_label))
+    if (length(noise_idx) > 0L) vals[noise_idx] <- NA_integer_
   }
 
   r <- terra::setValues(template, vals)
-  present_vals <- sort(unique(vals[!is.na(vals)]))
-  rat <- build_cluster_rat(
-    present_vals = present_vals,
-    noise_label = noise_label,
-    noise_as_na = noise_as_na,
-    layer_name = layer_name
-  )
-
-  if (!is.null(rat)) {
-    levels(r) <- rat
-  }
   names(r) <- layer_name
 
   if (nzchar(filename)) {
     if (is.null(wopt$datatype)) {
-      wopt$datatype <- resolve_raster_datatype(present_vals)
+      if (is.null(max_abs_label)) {
+        rng <- suppressWarnings(range(vals, na.rm = TRUE))
+        max_abs_label <- if (all(is.finite(rng))) max(abs(rng)) else 0L
+      }
+      wopt$datatype <- resolve_raster_datatype(max_abs_label)
     }
     r <- terra::writeRaster(
       r,
@@ -382,23 +410,26 @@ build_cluster_raster <- function(
   }
 
   r
+
 }
 
 #' @keywords internal
 predict_spatraster <- function(
-    object,
-    newdata,
-    pred_xptr,
-    max_dist_val = -1.0,
-    return_distance = FALSE,
-    threads_int = 1L,
-    noise_as_na = FALSE,
-    layer_name = "cluster",
-    dist_layer_name = "voronoi_dist",
-    filename = "",
-    overwrite = FALSE,
-    wopt = list(),
-    chunk_rows = NULL) {
+  object,
+  newdata,
+  pred_xptr,
+  max_dist_val = -1.0,
+  return_distance = FALSE,
+  threads_int = 1L,
+  noise_as_na = FALSE,
+  layer_name = "cluster",
+  dist_layer_name = "voronoi_dist",
+  filename = "",
+  overwrite = FALSE,
+  wopt = list(),
+  chunk_rows = NULL
+) {
+  
   if (!is.null(chunk_rows)) {
     if (!is.numeric(chunk_rows) || length(chunk_rows) != 1L ||
         !is.finite(chunk_rows) || chunk_rows < 1) {
@@ -426,40 +457,15 @@ predict_spatraster <- function(
     )
   }
 
-  # Derive deterministic RAT categories from the model's Voronoi sphere labels
-  possible_vals <- unique(as.integer(object$voronoi$labels))
-  if (length(possible_vals) == 0L || max_dist_val >= 0.0) {
-    possible_vals <- unique(c(possible_vals, as.integer(object$noise_label)))
-  }
-  if (isTRUE(noise_as_na)) {
-    possible_vals <- setdiff(possible_vals, as.integer(object$noise_label))
-  }
-  possible_vals <- sort(possible_vals[!is.na(possible_vals)])
-
-  rat <- build_cluster_rat(
-    present_vals = possible_vals,
-    noise_label = object$noise_label,
-    noise_as_na = noise_as_na,
-    layer_name = layer_name
-  )
-
   n_out_lyrs <- if (isTRUE(return_distance)) 2L else 1L
   out <- terra::rast(newdata, nlyrs = n_out_lyrs)
   if (isTRUE(return_distance)) {
     names(out) <- c(layer_name, dist_layer_name)
-    if (!is.null(rat)) {
-      levels(out) <- list(rat, "")
-    }
-    if (nzchar(filename) && is.null(wopt$datatype)) {
-      wopt$datatype <- "FLT4S"
-    }
+    if (nzchar(filename) && is.null(wopt$datatype)) wopt$datatype <- "FLT4S"
   } else {
     names(out) <- layer_name
-    if (!is.null(rat)) {
-      levels(out) <- rat
-    }
     if (nzchar(filename) && is.null(wopt$datatype)) {
-      wopt$datatype <- resolve_raster_datatype(possible_vals)
+      wopt$datatype <- resolve_raster_datatype(model_max_abs_label(object))
     }
   }
 
@@ -490,12 +496,14 @@ predict_spatraster <- function(
   writing_open <- TRUE
 
   for (i in seq_len(b$n)) {
+
     block_start <- b$row[i]
     block_end <- block_start + b$nrows[i] - 1L
     step <- if (is.null(chunk_rows)) b$nrows[i] else chunk_rows
     r_cur <- block_start
 
     while (r_cur <= block_end) {
+
       r_len <- min(step, block_end - r_cur + 1L)
       mat <- terra::readValues(newdata, row = r_cur, nrows = r_len, mat = TRUE)
       if (storage.mode(mat) != "double") {
@@ -512,9 +520,10 @@ predict_spatraster <- function(
         num_threads = threads_int
       )
 
-      vals <- as.integer(res$labels)
+      vals <- res$labels
       if (isTRUE(noise_as_na)) {
-        vals[!is.na(vals) & vals == as.integer(object$noise_label)] <- NA_integer_
+        noise_idx <- which(vals == as.integer(object$noise_label))
+        if (length(noise_idx) > 0L) vals[noise_idx] <- NA_integer_
       }
 
       if (isTRUE(return_distance)) {
@@ -524,7 +533,9 @@ predict_spatraster <- function(
       }
 
       r_cur <- r_cur + r_len
+
     }
+
   }
 
   out <- terra::writeStop(out)
@@ -533,24 +544,44 @@ predict_spatraster <- function(
   reading_open <- FALSE
 
   out
+
 }
 
-#' Materialize a VoroClust Model as a Categorical SpatRaster
+
+#' Materialize a VoroClust Model as a SpatRaster
 #'
-#' Converts cluster assignments from a `voroclust_model` fitted on a full
-#' `terra::SpatRaster` into a single-layer categorical `SpatRaster` with a
-#' Raster Attribute Table (RAT), preserving CRS, extent, resolution, and input
-#' `NA` masks.
+#' Converts cluster assignments from a `voroclust_model` fitted on a full (multi-layer)
+#' `terra::SpatRaster` into a single-layer `SpatRaster`, preserving CRS, extent, resolution,
+#' and input `NA` masks.
 #'
 #' @param x A `voroclust_model` fitted on a `SpatRaster`.
 #' @param noise_as_na Logical; if `TRUE`, converts noise pixels (`0L`, or `-1L` when `zero_based = TRUE`) to `NA_integer_`.
-#' @param layer_name Character scalar naming the output raster layer and RAT category column (default `cluster`).
+#' @param layer_name Character scalar naming the output raster layer (default `cluster`).
 #' @param filename Optional output file path passed to [terra::writeRaster()].
 #' @param overwrite Logical; overwrite existing `filename` if `TRUE`.
 #' @param wopt Optional list of additional writing options passed to [terra::writeRaster()].
 #' @param ... Additional arguments passed to methods.
 #'
-#' @return A single-layer categorical `terra::SpatRaster`.
+#' @return A single-layer `terra::SpatRaster` of integer type.
+#' 
+#' @examples
+#' library(terra)
+#' 
+#' r <- rast(
+#'   logo_path <- system.file("ex/logo.tif", package = "terra")
+#' )
+#' vc_cover <- voroclust_cover(
+#'   r, radius = 20, seed = 333
+#' )
+#' vc_prop <- voroclust_propagate(
+#'   vc_cover, detail_ceiling = 0.55, descent_limit = 0.10, noise_threshold = 0.01
+#' )
+#' vc_rast <- as_spatraster(
+#'   vc_prop, r
+#' )
+#' 
+#' plot(vc_rast)
+#' 
 #' @export
 as_spatraster <- function(x, ...) {
   UseMethod("as_spatraster")
@@ -559,13 +590,15 @@ as_spatraster <- function(x, ...) {
 #' @rdname as_spatraster
 #' @export
 as_spatraster.voroclust_model <- function(
-    x,
-    noise_as_na = FALSE,
-    layer_name = "cluster",
-    filename = "",
-    overwrite = FALSE,
-    wopt = list(),
-    ...) {
+  x,
+  noise_as_na = FALSE,
+  layer_name = "cluster",
+  filename = "",
+  overwrite = FALSE,
+  wopt = list(),
+  ...
+) {
+
   meta <- x$spatial_meta
   if (is.null(meta) || !identical(meta$type, "SpatRaster")) {
     stop("as_spatraster() requires a 'voroclust_model' fitted on a SpatRaster.", call. = FALSE)
@@ -583,12 +616,15 @@ as_spatraster.voroclust_model <- function(
     template = tmpl,
     noise_label = x$noise_label,
     noise_as_na = noise_as_na,
+    max_abs_label = model_max_abs_label(x),
     layer_name = layer_name,
     filename = filename,
     overwrite = overwrite,
     wopt = wopt
   )
+
 }
+
 
 #' Extract VoroClust Sphere Centers as a Spatial Point SpatVector
 #'
@@ -663,6 +699,7 @@ as_spatvector.voroclust_model <- function(
   stop("Unsupported spatial_meta type: ", meta$type, call. = FALSE)
 }
 
+
 #' @keywords internal
 isTRUE_vec <- function(x) {
   !is.na(x) & as.logical(x)
@@ -670,6 +707,7 @@ isTRUE_vec <- function(x) {
 
 #' @keywords internal
 select_spatvector_vars <- function(x, vars = NULL) {
+
   df <- terra::as.data.frame(x, geom = NULL)
   if (ncol(df) == 0L) {
     stop("Input SpatVector contains no attribute columns.", call. = FALSE)
@@ -695,4 +733,5 @@ select_spatvector_vars <- function(x, vars = NULL) {
     mat = coerce_feature_matrix(df[, vars, drop = FALSE]),
     vars = vars
   )
+
 }

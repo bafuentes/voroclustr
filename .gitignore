@@ -28,3 +28,6 @@ Rplots.pdf
 # OS / editor noise
 .DS_Store
 *~
+
+/.quarto/
+**/*.quarto_ipynb
