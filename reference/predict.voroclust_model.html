@@ -116,8 +116,7 @@ distance to the nearest enabled sphere center (as a 2nd raster layer for
 
 
 <dt id="arg-layer-name">layer_name<a class="anchor" aria-label="anchor" href="#arg-layer-name"></a></dt>
-<dd><p>For <code>SpatRaster</code>, output cluster layer and RAT column name
-(default <code>cluster</code>).</p></dd>
+<dd><p>For <code>SpatRaster</code>, output cluster layer (default <code>cluster</code>).</p></dd>
 
 
 <dt id="arg-dist-layer-name">dist_layer_name<a class="anchor" aria-label="anchor" href="#arg-dist-layer-name"></a></dt>
@@ -162,7 +161,7 @@ name for nearest-sphere distances (default <code>voronoi_dist</code>).</p></dd>
     <p>For <code>matrix</code>/<code>data.frame</code>: an integer vector of cluster assignments
 (or <code>list(labels = ..., distance = ...)</code> when <code>return_distance = TRUE</code>).
 For <code>SpatVector</code>: a deep-copied <code><a href="https://rspatial.github.io/terra/reference/SpatVector-class.html" class="external-link">terra::SpatVector</a></code>. For <code>SpatRaster</code>: a
-1-layer categorical <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">terra::SpatRaster</a></code> (or 2-layer <code>SpatRaster</code> when
+1-layer integer <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">terra::SpatRaster</a></code> (or 2-layer <code>SpatRaster</code> when
 <code>return_distance = TRUE</code>).</p>
     </div>
     <div class="section level2">

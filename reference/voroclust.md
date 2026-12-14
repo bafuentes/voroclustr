@@ -213,8 +213,7 @@ voroclust(
 
 - layer_name:
 
-  For `SpatRaster`, output layer and RAT category column name (default
-  `cluster`).
+  For `SpatRaster`, output layer name (default `cluster`).
 
 - filename:
 
@@ -252,7 +251,7 @@ voroclust(
 
 ## Value
 
-A `voroclust_model` for `matrix`/`data.frame`; a categorical
+A `voroclust_model` for `matrix`/`data.frame`; an integer
 [`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
 (or `list(clusters = ..., model = ...)`) for `SpatRaster`; a
 [`terra::SpatVector`](https://rspatial.github.io/terra/reference/SpatVector-class.html)

@@ -1,9 +1,10 @@
-# Materialize a VoroClust Model as a Categorical SpatRaster
+# Materialize a VoroClust Model as a SpatRaster
 
 Converts cluster assignments from a `voroclust_model` fitted on a full
+(multi-layer)
 [`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
-into a single-layer categorical `SpatRaster` with a Raster Attribute
-Table (RAT), preserving CRS, extent, resolution, and input `NA` masks.
+into a single-layer `SpatRaster`, preserving CRS, extent, resolution,
+and input `NA` masks.
 
 ## Usage
 
@@ -39,8 +40,7 @@ as_spatraster(
 
 - layer_name:
 
-  Character scalar naming the output raster layer and RAT category
-  column (default `cluster`).
+  Character scalar naming the output raster layer (default `cluster`).
 
 - filename:
 
@@ -58,5 +58,28 @@ as_spatraster(
 
 ## Value
 
-A single-layer categorical
-[`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html).
+A single-layer
+[`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
+of integer type.
+
+## Examples
+
+``` r
+library(terra)
+
+r <- rast(
+  logo_path <- system.file("ex/logo.tif", package = "terra")
+)
+vc_cover <- voroclust_cover(
+  r, radius = 20, seed = 333
+)
+vc_prop <- voroclust_propagate(
+  vc_cover, detail_ceiling = 0.55, descent_limit = 0.10, noise_threshold = 0.01
+)
+vc_rast <- as_spatraster(
+  vc_prop, r
+)
+
+plot(vc_rast)
+
+```

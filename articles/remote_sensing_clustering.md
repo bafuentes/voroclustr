@@ -41,7 +41,7 @@ plotRGB(abs(r[[c(48, 29, 12)]]), scale = 2500)
 
 ![](remote_sensing_clustering_files/figure-html/unnamed-chunk-1-1.png)
 
-## Selecting a Starting Sphere Radius
+## Selecting a starting sphere radius
 
 Because VoroClust uses Euclidean balls, multi-band stacks with
 heterogeneous units should be scaled (`zscore` or `minmax`).
@@ -74,12 +74,12 @@ plot(rad_est)
 
 ![](remote_sensing_clustering_files/figure-html/unnamed-chunk-2-1.png)
 
-## Modular Cover Building & Rapid Hyperparameter Tuning
+## Sphere cover & quick parameter tuning
 
-Build the sphere cover once with
+The sphere cover just need to be built once with
 [`voroclust_cover()`](https://bafuentes.github.io/voroclustr/reference/voroclust_cover.md),
-then evaluate multiple `detail_ceiling`, `descent_limit`,
-`max_clusters`, or `noise_threshold` settings instantaneously with
+then multiple `detail_ceiling`, `descent_limit`, `max_clusters`, or
+`noise_threshold` settings can be evaluated with
 [`voroclust_propagate()`](https://bafuentes.github.io/voroclustr/reference/voroclust_propagate.md)
 and
 [`voroclust_label()`](https://bafuentes.github.io/voroclustr/reference/voroclust_label.md).
@@ -126,7 +126,7 @@ summary(cov_clust)
 #>    0    1    2 
 #>  190 7540 6876
 
-# Materialize as a categorical SpatRaster with raster attribute table
+# Materialize as a single-layer SpatRaster of integer type
 r_clusters <- as_spatraster(cov_clust, layer_name = "Clusters")
 
 # Plot R-G-B and clustering solution
@@ -142,7 +142,7 @@ plot(r_clusters, mar = 0, axes = FALSE)
 
 # # Cluster 1 seems to match the burned area footprint
 r_fire <- sieve(r_clusters, threshold = 90, directions = 4)
-r_fire <- subst(r_fire, from = "Cluster 1", to = 1L, others = NA)
+r_fire <- subst(r_fire, from = 1L, to = 1L, others = NA)
 par(mfrow = c(1, 1))
 plotRGB(abs(r[[c(48, 29, 12)]]), scale = 2500)
 polys(as.polygons(r_fire), lwd = 3)
@@ -227,10 +227,10 @@ ooc$clusters
 #> resolution  : 30, 30  (x, y)
 #> extent      : 697125, 701145, 4328355, 4331625  (xmin, xmax, ymin, ymax)
 #> coord. ref. : WGS 84 / UTM zone 10N (EPSG:32610)
-#> source      : file22d71294245c.tif
-#> names       :   cluster, voronoi_dist
-#> min values  :     Noise,            0
-#> max values  : Cluster 2,     2.359675
+#> source      : file21df266fbbd0.tif
+#> names       : cluster, voronoi_dist
+#> min values  :       0,            0
+#> max values  :       2,     2.359675
 plot(ooc$clusters, mar = c(2,2,2,6))
 ```
 
@@ -238,18 +238,18 @@ plot(ooc$clusters, mar = c(2,2,2,6))
 
 ## Persistence Across R Sessions
 
-Fitted voroclust_model objects serialize cleanly with standard
+Fitted voroclust_model objects serialize with standard
 [`saveRDS()`](https://rspatial.github.io/terra/reference/serialize.html)
 or
 [`readRDS()`](https://rspatial.github.io/terra/reference/serialize.html)
-(rebuilding their lightweight Voronoi k-d tree transparently on the next
+(rebuilding their lightweight Voronoi k-d tree on the next
 [`predict()`](https://rspatial.github.io/terra/reference/predict.html)
 call), while
 [`save_voroclust_bin()`](https://bafuentes.github.io/voroclustr/reference/save_voroclust_bin.md)
 or
 [`load_voroclust_bin()`](https://bafuentes.github.io/voroclustr/reference/load_voroclust_bin.md)
 persist the full sphere cover in VoroClust’s native `.bin` format for
-cross-session parameter sweeps.
+future sessions.
 
 ``` r
 
@@ -269,7 +269,8 @@ unlink(c(out_tif, paste0(out_tif, ".aux.xml"), rds_path))
 
 ## References
 
-N. Winovich et al., “VoroClust: Scalable Clustering for Remote Sensing,”
-in IEEE Journal of Selected Topics in Applied Earth Observations and
-Remote Sensing, vol. 19, pp. 15071-15089, 2026, doi:
-10.1109/JSTARS.2026.3686609.
+Winovich, N., Moynihan, L., Abdelrahman, O., West, R. D., Dauphin, S.,
+Tucker, J. D., Huerta, G., Potter, K., Forrest, R., Phillips, C., &
+Ebeida, M. (2026). VoroClust: Scalable Clustering for Remote Sensing.
+*IEEE Journal of Selected Topics in Applied Earth Observations and
+Remote Sensing*, 19. <https://doi.org/10.1109/JSTARS.2026.3686609>

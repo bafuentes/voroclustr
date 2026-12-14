@@ -21,7 +21,7 @@ Out-of-core Voronoi classification and terra spatial outputs.
 - [`predict(`*`<voroclust_model>`*`)`](https://bafuentes.github.io/voroclustr/reference/predict.voroclust_model.md)
   : Predict Cluster Membership Using a Fitted VoroClust Model
 - [`as_spatraster()`](https://bafuentes.github.io/voroclustr/reference/as_spatraster.md)
-  : Materialize a VoroClust Model as a Categorical SpatRaster
+  : Materialize a VoroClust Model as a SpatRaster
 - [`as_spatvector()`](https://bafuentes.github.io/voroclustr/reference/as_spatvector.md)
   : Extract VoroClust Sphere Centers as a Spatial Point SpatVector
 - [`spheres()`](https://bafuentes.github.io/voroclustr/reference/spheres.md)

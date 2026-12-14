@@ -103,7 +103,7 @@ the EnMAP subset for Mosquito due to their complete lack of valid
 <p><img src="remote_sensing_clustering_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="" width="864"></p>
 </div>
 <div class="section level2">
-<h2 id="selecting-a-starting-sphere-radius">Selecting a Starting Sphere Radius<a class="anchor" aria-label="anchor" href="#selecting-a-starting-sphere-radius"></a>
+<h2 id="selecting-a-starting-sphere-radius">Selecting a starting sphere radius<a class="anchor" aria-label="anchor" href="#selecting-a-starting-sphere-radius"></a>
 </h2>
 <p>Because VoroClust uses Euclidean balls, multi-band stacks with
 heterogeneous units should be scaled (<code>zscore</code> or
@@ -134,16 +134,17 @@ range:</p>
 <p><img src="remote_sensing_clustering_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="864"></p>
 </div>
 <div class="section level2">
-<h2 id="modular-cover-building-rapid-hyperparameter-tuning">Modular Cover Building &amp; Rapid Hyperparameter Tuning<a class="anchor" aria-label="anchor" href="#modular-cover-building-rapid-hyperparameter-tuning"></a>
+<h2 id="sphere-cover-quick-parameter-tuning">Sphere cover &amp; quick parameter tuning<a class="anchor" aria-label="anchor" href="#sphere-cover-quick-parameter-tuning"></a>
 </h2>
-<p>Build the sphere cover once with <code><a href="../reference/voroclust_cover.html">voroclust_cover()</a></code>, then
-evaluate multiple <code>detail_ceiling</code>,
-<code>descent_limit</code>, <code>max_clusters</code>, or
-<code>noise_threshold</code> settings instantaneously with
-<code><a href="../reference/voroclust_propagate.html">voroclust_propagate()</a></code> and <code><a href="../reference/voroclust_label.html">voroclust_label()</a></code>.
-By default, active clusters are numbered <code>1..$K$</code> (ordered by
-descending size), noise pixels are labeled <code>0L</code>, and input
-<code>NAs</code> are inherited as <code>NA</code>.</p>
+<p>The sphere cover just need to be built once with
+<code><a href="../reference/voroclust_cover.html">voroclust_cover()</a></code>, then multiple
+<code>detail_ceiling</code>, <code>descent_limit</code>,
+<code>max_clusters</code>, or <code>noise_threshold</code> settings can
+be evaluated with <code><a href="../reference/voroclust_propagate.html">voroclust_propagate()</a></code> and
+<code><a href="../reference/voroclust_label.html">voroclust_label()</a></code>. By default, active clusters are numbered
+<code>1..$K$</code> (ordered by descending size), noise pixels are
+labeled <code>0L</code>, and input <code>NAs</code> are inherited as
+<code>NA</code>.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Calculate sphere cover</span></span>
 <span><span class="va">cov</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/voroclust_cover.html">voroclust_cover</a></span><span class="op">(</span></span>
@@ -182,7 +183,7 @@ descending size), noise pixels are labeled <code>0L</code>, and input
 <span><span class="co">#&gt;    0    1    2 </span></span>
 <span><span class="co">#&gt;  190 7540 6876</span></span>
 <span></span>
-<span><span class="co"># Materialize as a categorical SpatRaster with raster attribute table</span></span>
+<span><span class="co"># Materialize as a single-layer SpatRaster of integer type</span></span>
 <span><span class="va">r_clusters</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/as_spatraster.html">as_spatraster</a></span><span class="op">(</span><span class="va">cov_clust</span>, layer_name <span class="op">=</span> <span class="st">"Clusters"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Plot R-G-B and clustering solution</span></span>
@@ -194,7 +195,7 @@ descending size), noise pixels are labeled <code>0L</code>, and input
 <code class="sourceCode R"><span></span>
 <span><span class="co"># # Cluster 1 seems to match the burned area footprint</span></span>
 <span><span class="va">r_fire</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/sieve.html" class="external-link">sieve</a></span><span class="op">(</span><span class="va">r_clusters</span>, threshold <span class="op">=</span> <span class="fl">90</span>, directions <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
-<span><span class="va">r_fire</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/subst.html" class="external-link">subst</a></span><span class="op">(</span><span class="va">r_fire</span>, from <span class="op">=</span> <span class="st">"Cluster 1"</span>, to <span class="op">=</span> <span class="fl">1L</span>, others <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="va">r_fire</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/subst.html" class="external-link">subst</a></span><span class="op">(</span><span class="va">r_fire</span>, from <span class="op">=</span> <span class="fl">1L</span>, to <span class="op">=</span> <span class="fl">1L</span>, others <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plotRGB.html" class="external-link">plotRGB</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">r</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">48</span>, <span class="fl">29</span>, <span class="fl">12</span><span class="op">)</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, scale <span class="op">=</span> <span class="fl">2500</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/lines.html" class="external-link">polys</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/as.polygons.html" class="external-link">as.polygons</a></span><span class="op">(</span><span class="va">r_fire</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -266,23 +267,22 @@ alternatives are not currently available for out-of-core processing.</p>
 <span><span class="co">#&gt; resolution  : 30, 30  (x, y)</span></span>
 <span><span class="co">#&gt; extent      : 697125, 701145, 4328355, 4331625  (xmin, xmax, ymin, ymax)</span></span>
 <span><span class="co">#&gt; coord. ref. : WGS 84 / UTM zone 10N (EPSG:32610)</span></span>
-<span><span class="co">#&gt; source      : file22d71294245c.tif</span></span>
-<span><span class="co">#&gt; names       :   cluster, voronoi_dist</span></span>
-<span><span class="co">#&gt; min values  :     Noise,            0</span></span>
-<span><span class="co">#&gt; max values  : Cluster 2,     2.359675</span></span>
+<span><span class="co">#&gt; source      : file21df266fbbd0.tif</span></span>
+<span><span class="co">#&gt; names       : cluster, voronoi_dist</span></span>
+<span><span class="co">#&gt; min values  :       0,            0</span></span>
+<span><span class="co">#&gt; max values  :       2,     2.359675</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ooc</span><span class="op">$</span><span class="va">clusters</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">2</span>,<span class="fl">2</span>,<span class="fl">6</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="remote_sensing_clustering_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="864"></p>
 </div>
 <div class="section level2">
 <h2 id="persistence-across-r-sessions">Persistence Across R Sessions<a class="anchor" aria-label="anchor" href="#persistence-across-r-sessions"></a>
 </h2>
-<p>Fitted voroclust_model objects serialize cleanly with standard
+<p>Fitted voroclust_model objects serialize with standard
 <code><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">saveRDS()</a></code> or <code><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">readRDS()</a></code> (rebuilding their
-lightweight Voronoi k-d tree transparently on the next
-<code><a href="https://rspatial.github.io/terra/reference/predict.html" class="external-link">predict()</a></code> call), while <code><a href="../reference/save_voroclust_bin.html">save_voroclust_bin()</a></code> or
+lightweight Voronoi k-d tree on the next <code><a href="https://rspatial.github.io/terra/reference/predict.html" class="external-link">predict()</a></code> call),
+while <code><a href="../reference/save_voroclust_bin.html">save_voroclust_bin()</a></code> or
 <code><a href="../reference/load_voroclust_bin.html">load_voroclust_bin()</a></code> persist the full sphere cover in
-VoroClust’s native <code>.bin</code> format for cross-session parameter
-sweeps.</p>
+VoroClust’s native <code>.bin</code> format for future sessions.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rds_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".rds"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">saveRDS</a></span><span class="op">(</span><span class="va">ooc</span><span class="op">$</span><span class="va">model</span>, <span class="va">rds_path</span><span class="op">)</span></span>
@@ -300,10 +300,11 @@ sweeps.</p>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>N. Winovich et al., “VoroClust: Scalable Clustering for Remote
-Sensing,” in IEEE Journal of Selected Topics in Applied Earth
-Observations and Remote Sensing, vol. 19, pp. 15071-15089, 2026, doi:
-10.1109/JSTARS.2026.3686609.</p>
+<p>Winovich, N., Moynihan, L., Abdelrahman, O., West, R. D., Dauphin,
+S., Tucker, J. D., Huerta, G., Potter, K., Forrest, R., Phillips, C.,
+&amp; Ebeida, M. (2026). VoroClust: Scalable Clustering for Remote
+Sensing. <em>IEEE Journal of Selected Topics in Applied Earth
+Observations and Remote Sensing</em>, 19. <a href="https://doi.org/10.1109/JSTARS.2026.3686609" class="external-link uri">https://doi.org/10.1109/JSTARS.2026.3686609</a></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

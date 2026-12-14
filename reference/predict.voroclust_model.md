@@ -74,8 +74,7 @@ predict(
 
 - layer_name:
 
-  For `SpatRaster`, output cluster layer and RAT column name (default
-  `cluster`).
+  For `SpatRaster`, output cluster layer (default `cluster`).
 
 - dist_layer_name:
 
@@ -119,7 +118,7 @@ For `matrix`/`data.frame`: an integer vector of cluster assignments (or
 `list(labels = ..., distance = ...)` when `return_distance = TRUE`). For
 `SpatVector`: a deep-copied
 [`terra::SpatVector`](https://rspatial.github.io/terra/reference/SpatVector-class.html).
-For `SpatRaster`: a 1-layer categorical
+For `SpatRaster`: a 1-layer integer
 [`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
 (or 2-layer `SpatRaster` when `return_distance = TRUE`).
 
